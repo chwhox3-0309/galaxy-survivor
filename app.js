@@ -1001,10 +1001,24 @@ function syncKeyboardStick(){
  const scale=radius/length;
  stick.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';
 }
+function placeDynamicJoystick(x,y){
+ const rect=joystick.getBoundingClientRect();
+ joystick.style.position='fixed';joystick.style.left=Math.max(8,Math.min(window.innerWidth-rect.width-8,x-rect.width/2))+'px';
+ joystick.style.top=Math.max(8,Math.min(window.innerHeight-rect.height-8,y-rect.height/2))+'px';
+ joystick.style.right='auto';joystick.style.bottom='auto';
+}
 function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);const radius=Math.max(1,rect.width*.32),length=Math.hypot(dx,dy),scale=length>radius?radius/length:1;state.joyX=dx*scale/radius;state.joyY=dy*scale/radius;stick.style.transform='translate(calc(-50% + '+(dx*scale)+'px),calc(-50% + '+(dy*scale)+'px))';}
-joystick.addEventListener('pointerdown',event=>{if(!state||state.paused||pointer||(tutorial&&!['move','collect'].includes(tutorial.phase)))return;pointer={id:event.pointerId};joystick.setPointerCapture(event.pointerId);moveStick(event);});
-joystick.addEventListener('pointermove',moveStick);
-for(const name of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(name,event=>{if(pointer&&pointer.id===event.pointerId)resetStick();});
+function beginDynamicStick(event){
+ if(!state||state.paused||pointer||(tutorial&&!['move','collect'].includes(tutorial.phase)))return;
+ // Any open area of the playfield becomes the pad's center. Buttons keep their own actions.
+ if(event.target.closest?.('button,.game-panel,.game-dialog'))return;
+ event.preventDefault();placeDynamicJoystick(event.clientX,event.clientY);pointer={id:event.pointerId};
+ canvas.setPointerCapture?.(event.pointerId);moveStick(event);
+}
+canvas.addEventListener('pointerdown',beginDynamicStick);
+canvas.addEventListener('pointermove',moveStick);
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,event=>{if(pointer&&pointer.id===event.pointerId)resetStick();});
+joystick.addEventListener('pointerdown',event=>{if(!pointer)beginDynamicStick(event);});
 function triggerBomb(){
  if(!state||state.paused||state.stageSequence||state.finished||state.bombs<=0||state.bombCooldown>0||(tutorial&&tutorial.phase!=='bomb'))return false;
  showBombCutin();
