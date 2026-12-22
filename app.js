@@ -623,12 +623,18 @@ async function getTossBridge(){
  return null;
 }
 async function openRanking(){
+ if(window.RankingService?.configured()){
+  try{const rows=await window.RankingService.top(20);const text=rows.map((r,i)=>(i+1)+'. '+(r.nickname||'PILOT')+' · '+Number(r.score||0).toLocaleString()).join('\n')||'아직 등록된 기록이 없어요.';showPanel('시즌 랭킹',text,[['대기 화면',stop]]);return;}catch{notice('랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');return;}
+ }
  try{const bridge=await getTossBridge();if(!bridge){notice('토스 앱에서 랭킹을 확인할 수 있어요.');return;}await bridge.open();}
  catch(error){notice(error&&error.message==='UNSUPPORTED_VERSION'?'토스 앱을 업데이트해 주세요.':'랭킹을 열지 못했어요. 잠시 후 다시 시도해 주세요.');}
 }
 async function submitScore(total,status,retry){
  retry.disabled=true;retry.hidden=true;status.textContent='랭킹에 기록을 등록하고 있어요.';
- try{const bridge=await getTossBridge();if(!bridge){status.textContent='토스 앱에서 랭킹을 이용할 수 있어요. 이 기록은 등록되지 않았어요.';return;}
+ try{if(window.RankingService?.configured()){
+   if(!window.RankingService.user()){status.textContent='랭킹 등록을 위해 Google 계정 연결이 필요해요.';const login=button('Google 계정 연결',()=>{try{window.RankingService.signIn()}catch{status.textContent='계정 연결 설정이 아직 완료되지 않았어요.';}},'main-choice');status.parentElement?.append(login);return;}
+   await window.RankingService.submit(total);status.textContent='시즌 랭킹에 기록을 등록했어요.';return;
+  }const bridge=await getTossBridge();if(!bridge){status.textContent='랭킹 서버가 아직 설정되지 않았어요.';return;}
   const result=await bridge.submit(total);
   if(result&&result.statusCode==='SUCCESS'){status.textContent='토스 랭킹에 기록을 등록했어요.';return;}
   status.textContent=result?'랭킹 등록에 실패했어요. 다시 시도해 주세요.':'이 토스 앱에서는 점수 등록을 지원하지 않아요.';
