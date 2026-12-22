@@ -241,7 +241,7 @@ function start(selected='normal') { if(state?.revivePending||state?.deathSequenc
 function stop(){ window.GameAudio?.setScene('lobby');window.GameAudio?.setPaused(false);overlay.querySelector('.stage-loot-countdown').hidden=true;overlay.querySelector('.stage-clear-banner').hidden=true;overlay.querySelector('.stage-transition-fade').hidden=true;overlay.querySelector('.bomb-cutin').classList.remove('is-playing');overlay.querySelector('.bomb-explosions').classList.remove('is-playing');tutorial=null;clearTutorialHighlight();storyDialog.hidden=true;storyDone=null;cancelAnimationFrame(frame); state.running=false; overlay.hidden=true; panel.hidden=true; updateHome(); }
 function button(text,fn,cls=''){const b=document.createElement('button');b.className=cls;b.textContent=text;b.addEventListener('click',fn);return b;}
 function showPanel(title,detail,choices){window.GameAudio?.setPaused(true);resetStick();state.paused=true;panel.hidden=false;panel.replaceChildren();const box=document.createElement('div');box.className='game-dialog';const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=detail;box.append(h,p);choices.forEach(c=>box.append(button(c[0],c[1],c[2]||'')));panel.append(box);}
-function resetStick(){heldKeys.clear();pointer=null;if(state){state.joyX=0;state.joyY=0;}overlay.querySelector(".stick").style.transform="translate(-50%,-50%)";}
+function resetStick(){heldKeys.clear();pointer=null;if(state){state.joyX=0;state.joyY=0;}const pad=overlay.querySelector('.joystick');pad.style.position='';pad.style.left='';pad.style.top='';pad.style.right='';pad.style.bottom='';overlay.querySelector(".stick").style.transform="translate(-50%,-50%)";}
 function resume(){if(!state||state.finished||state.revivePending||state.deathSequence||state.hp<=0)return;resetStick();panel.hidden=true;state.paused=false;last=0;window.GameAudio?.setPaused(false);}
 function pause(){resetStick();if(!state || state.finished || state.paused)return;showPanel('잠시 쉬어가기','전투가 일시정지됐어요.',[['계속하기',resume,'main-choice'],['출격 종료',()=>showPanel('출격을 종료할까요?','현재 전투 기록은 저장되지 않아요.',[['계속하기',resume,'main-choice'],['종료하기',stop]])]]);}
 overlay.querySelector('.pause').addEventListener('click',pause);
@@ -1007,18 +1007,12 @@ function syncKeyboardStick(){
  const scale=radius/length;
  stick.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';
 }
-function placeDynamicJoystick(x,y){
- const rect=joystick.getBoundingClientRect();
- joystick.style.position='fixed';joystick.style.left=Math.max(8,Math.min(window.innerWidth-rect.width-8,x-rect.width/2))+'px';
- joystick.style.top=Math.max(8,Math.min(window.innerHeight-rect.height-8,y-rect.height/2))+'px';
- joystick.style.right='auto';joystick.style.bottom='auto';
-}
 function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);const radius=Math.max(1,rect.width*.32),length=Math.hypot(dx,dy),scale=length>radius?radius/length:1;state.joyX=dx*scale/radius;state.joyY=dy*scale/radius;stick.style.transform='translate(calc(-50% + '+(dx*scale)+'px),calc(-50% + '+(dy*scale)+'px))';}
 function beginDynamicStick(event){
  if(!state||state.paused||pointer||(tutorial&&!['move','collect'].includes(tutorial.phase)))return;
  // Any open area of the playfield becomes the pad's center. Buttons keep their own actions.
  if(event.target.closest?.('button,.game-panel,.game-dialog'))return;
- event.preventDefault();placeDynamicJoystick(event.clientX,event.clientY);pointer={id:event.pointerId};
+ event.preventDefault();pointer={id:event.pointerId};
  canvas.setPointerCapture?.(event.pointerId);moveStick(event);
 }
 canvas.addEventListener('pointerdown',beginDynamicStick);
