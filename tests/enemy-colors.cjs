@@ -1,0 +1,4 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync('app.js','utf8');const code=source.slice(source.indexOf('const enemyArmorColors='),source.indexOf('function drawCombatSprite'));
+let output,creates=0;const context=vm.createContext({Map,Math,document:{createElement(){creates++;return {getContext(){return {drawImage(){},getImageData(){return {data:new Uint8ClampedArray([40,80,150,255,240,35,10,255])}},putImageData(image){output=Array.from(image.data)}}}}}}});
+vm.runInContext(code,context);const art={};context.enemyArtWithColor('hunter',art);assert.deepStrictEqual(output.slice(0,3),[49,125,98]);assert.deepStrictEqual(output.slice(4,7),[240,35,10]);context.enemyArtWithColor('hunter',art);assert.strictEqual(creates,1);context.enemyArtWithColor('salvo',art);assert.strictEqual(creates,2);console.log('enemy armor colors preserve red cores and cache per type: passed');

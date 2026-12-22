@@ -1,0 +1,4 @@
+item,mode,chance,interval
+xp,chance,1,0
+shield,chance,0.0025,0
+bomb,chance,0.001,0

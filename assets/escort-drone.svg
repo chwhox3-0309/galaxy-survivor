@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" shape-rendering="crispEdges">
+<!-- dark armored outline and twin stabilizers -->
+<path fill="#09142b" d="M27 1h10v4h3v19h5v5h8v5h6v20h-5v6h-8v8h-7v5H25v-5h-7v-8h-8v-6H5V34h6v-5h8v-5h5V5h3z"/>
+<!-- forward cannon, bored muzzle and heat jacket -->
+<path fill="#6d829f" d="M27 5h10v19H27z"/><path fill="#dce6ef" d="M29 5h5v18h-5z"/><path fill="#f8f6e8" d="M30 6h2v13h-2z"/><path fill="#172a46" d="M26 2h12v6H26z"/><path fill="#77c6e5" d="M29 3h6v2h-6z"/><path fill="#ff742a" d="M27 18h10v3H27z"/>
+<!-- asymmetric plating through layered highlights, mirrored outer pods -->
+<path fill="#415876" d="M12 32h9v-7h7v22H11V35h1zm40 0h-9v-7h-7v22h17V35h-1z"/>
+<path fill="#9aaec3" d="M12 34h10v-7h5v17H11v-8h1zm40 0H42v-7h-5v17h16v-8h-1z"/>
+<path fill="#e9edf0" d="M13 34h8v-5h5v8H13zm38 0h-8v-5h-5v8h13z"/>
+<path fill="#fff7e9" d="M14 35h6v2h-6zm36 0h-6v2h6z"/>
+<path fill="#be391c" d="M11 42h14v5H11zm42 0H39v5h14z"/><path fill="#ff8735" d="M12 42h12v2H12zm40 0H40v2h12z"/>
+<!-- heavy gun mount, sensor and side plating -->
+<path fill="#172940" d="M23 23h18v5h4v20h-4v9H23v-9h-4V28h4z"/>
+<path fill="#687f9c" d="M24 25h16v5h3v14h-3v10H24V44h-3V30h3z"/>
+<path fill="#d5e0e8" d="M25 26h14v4H25zm-3 5h5v12h-5zm15 0h5v12h-5z"/>
+<path fill="#f9f6e8" d="M25 27h13v2H25zm-2 5h2v8h-2zm16 0h2v8h-2z"/>
+<path fill="#152942" d="M27 29h10v3h3v12h-3v4H27v-4h-3V32h3z"/>
+<path fill="#22577c" d="M28 31h8v3h2v8h-2v3h-8v-3h-2v-8h2z"/>
+<path fill="#55c4e9" d="M29 32h6v2h2v6h-2v2h-6v-2h-2v-6h2z"/><path fill="#e9ffff" d="M30 33h4v5h-4z"/>
+<!-- rear housings and twin orange thrusters -->
+<path fill="#17263b" d="M14 47h11v12H14zm25 0h11v12H39z"/><path fill="#a8b8c6" d="M16 48h7v8h-7zm25 0h7v8h-7z"/><path fill="#eff2ec" d="M17 48h5v3h-5zm25 0h5v3h-5z"/>
+<path fill="#13233b" d="M23 48h18v12H23z"/><path fill="#8ca1b8" d="M25 49h14v7H25z"/><path fill="#e5e8e8" d="M26 49h12v3H26z"/>
+<path fill="#172940" d="M16 56h8v8h-8zm24 0h8v8h-8z"/><path fill="#899caf" d="M17 57h6v5h-6zm24 0h6v5h-6z"/><path fill="#dce6eb" d="M18 57h4v2h-4zm24 0h4v2h-4z"/>
+</svg>

@@ -1,0 +1,6 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const src=fs.readFileSync('app.js','utf8');
+const damage=src.match(/^function damageEnemy\([^\n]+/m)[0];const countdown=src.match(/^function renderEnrageCountdown\([^\n]+/m)[0];
+const indicator={hidden:true,textContent:''},state={score:0,paused:false,t:25,stage:1,round:1},overlay={querySelector(){return indicator}};const c=vm.createContext({state,overlay,Math,bossEnrageTimes:()=>({first:75,second:120})});vm.runInContext(damage+'\n'+countdown,c);
+const boss={boss:true,hp:10,defense:.5};c.damageEnemy(boss,1);assert.strictEqual(state.score,0);c.damageEnemy(boss,1);assert.strictEqual(state.score,1);c.damageEnemy(boss,100);assert.strictEqual(state.score,10);c.damageEnemy(boss,100);assert.strictEqual(state.score,10);const normal={hp:20};c.damageEnemy(normal,5);assert.strictEqual(state.score,10);
+for(let n=5;n>=1;n--){c.renderEnrageCountdown({bossTime:75-n+.1,enraged:false});assert.strictEqual(indicator.hidden,false);assert.strictEqual(indicator.textContent,'광폭화까지 '+n);assert.strictEqual(state.paused,false);assert.strictEqual(state.t,25);}c.renderEnrageCountdown({bossTime:69,enraged:false});assert.strictEqual(indicator.hidden,true);c.renderEnrageCountdown({bossTime:75,enraged:true});assert.strictEqual(indicator.hidden,true);
+console.log('boss damage scoring and non-pausing countdown: passed');

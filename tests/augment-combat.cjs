@@ -1,0 +1,11 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const source=fs.readFileSync('app.js','utf8');
+const helper=source.slice(source.indexOf('function augmentStat('),source.indexOf('function gameStat('));
+const section=source.slice(source.indexOf('// Extra forward projectiles'),source.indexOf('// Level progression is capped'));
+const hits=[];const state={x:200,y:500,spread:2,bullets:[],arcs:[],auxPower:10,weaponLevels:{lightning:3},enemies:[{x:210,y:400},{x:220,y:300},{x:230,y:200}],lightningTimer:0};
+const window={GAME_CONFIG:{augmentCombat:{spread:{damageFalloff:.5},lightning:{interval:4,baseDamage:2,damagePerLevel:.1,bounceMultiplier:.25}}}};
+const context=vm.createContext({window,state,H:700,Math,gameStat:(_id,fallback)=>fallback,damageEnemy:(enemy,damage)=>hits.push(damage)});vm.runInContext(helper+section,context);
+context.fireForwardVolley();assert.deepStrictEqual(Array.from(state.bullets,b=>b.damage),[1,.5,.5,.45]);
+context.fireChainLightning();assert.deepStrictEqual(hits,[23,5.75,1.4375]);assert.equal(state.lightningTimer,4);
+window.GAME_CONFIG.augmentCombat.spread.damageFalloff=0;state.bullets=[];context.fireForwardVolley();assert.deepStrictEqual(Array.from(state.bullets,b=>b.damage),[1,0,0,.45]);
+console.log('configured augment attack interval, damage and attenuation: passed');

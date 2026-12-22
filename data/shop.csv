@@ -1,0 +1,9 @@
+id,name,slot,price,color,description,main_attack,aux_attack
+body_crimson,크림슨 장갑,body,60,#e35b52,붉은 기체 장갑,0,0
+body_gold,골드 장갑,body,90,#f2bd5e,금빛 기체 장갑,0,0
+body_violet,바이올렛 장갑,body,120,#b592ed,보랏빛 기체 장갑,0,0
+engine_amber,앰버 엔진,engine,50,#ffb05d,주황색 엔진 빛,0,0
+engine_mint,민트 엔진,engine,70,#79e7b2,민트색 엔진 빛,0,0
+engine_rose,로즈 엔진,engine,80,#ff91bf,분홍색 엔진 빛,0,0
+aux_core_mk1,보조 화력 코어,aux_core,3000,#72dce8,보조무기 공격력 +1,0,1
+main_core_mk1,주무기 화력 코어,main_core,5000,#ffaf70,주무기 공격력 +1,1,0

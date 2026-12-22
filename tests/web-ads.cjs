@@ -1,0 +1,7 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm'),source=fs.readFileSync('web-ads.js','utf8');
+function create(id){const window={WEB_ADS_CONFIG:{publisherId:id,testMode:false}},scripts=[],document={head:{appendChild(s){scripts.push(s)}},createElement(){return {setAttribute(){}}}},location={protocol:'https:',hostname:'example.com'};vm.runInNewContext(source,{window,document,location,encodeURIComponent});return {window,scripts};}
+let blank=create('');let result;blank.window.WebRewardedAds.prepare(()=>assert.fail(),x=>result=x);assert.equal(result,'unconfigured');assert.equal(blank.scripts.length,0);
+let c=create('ca-pub-1234567890123456');assert.equal(c.scripts.length,1);c.scripts[0].onload();let setup=c.window.adsbygoogle.shift();setup.onReady();let show,done;c.window.WebRewardedAds.prepare(fn=>show=fn,x=>done=x);let opts=c.window.adsbygoogle.shift();opts.beforeReward(()=>{});show();opts.adDismissed();opts.adBreakDone({breakStatus:'dismissed'});assert.equal(done,'dismissed');
+c.window.WebRewardedAds.prepare(fn=>show=fn,x=>done=x);opts=c.window.adsbygoogle.shift();opts.beforeReward(()=>{});show();opts.adViewed();opts.adBreakDone({breakStatus:'viewed'});assert.equal(done,'viewed');console.log('web ad bridge configured, unconfigured, dismissed and viewed paths passed');
+
+c.window.WebRewardedAds.prepare(()=>{},x=>done=x);opts=c.window.adsbygoogle.shift();opts.adBreakDone({breakStatus:'viewed'});assert.equal(done,'unavailable','viewed status alone cannot grant reward');
