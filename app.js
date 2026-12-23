@@ -1035,6 +1035,7 @@ document.addEventListener('keyup',event=>{heldKeys.delete(event.key.toLowerCase(
 window.addEventListener('blur',()=>{heldKeys.clear();if(state&&state.running&&!state.paused)pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state&&state.running&&!state.paused)pause();});
 document.querySelector('.primary').addEventListener('click',()=>openSortieSelection('normal'));
+if(window.RANKING_CONFIG?.enabled===false){const rankingButton=document.querySelector('.secondary'),rankingCard=document.querySelector('.ranking-card');rankingButton.disabled=true;rankingButton.setAttribute('aria-disabled','true');rankingButton.querySelector('.action-copy small').textContent='시즌 준비 중';rankingCard.disabled=true;rankingCard.setAttribute('aria-disabled','true');rankingCard.querySelector('.rank-copy small').textContent='시즌 랭킹 · 준비 중';}
 document.querySelector('.secondary').addEventListener('click',()=>{if(!window.tossGame)notice('브라우저에서는 랭킹 연습 모드로 진행돼요.');openSortieSelection('rank');});
 document.querySelector('.ranking-card').addEventListener('click',openRanking);
 const aircraftUpgradeModal=document.querySelector('.aircraft-upgrade-modal'),aircraftUpgradeButton=document.querySelector('.upgrade'),aircraftUpgradeBuy=aircraftUpgradeModal.querySelector('.aircraft-upgrade-buy'),aircraftUpgradeStatus=aircraftUpgradeModal.querySelector('.aircraft-upgrade-status');
