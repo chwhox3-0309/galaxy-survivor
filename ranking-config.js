@@ -1,1 +1,1 @@
-window.RANKING_CONFIG=Object.freeze({supabaseUrl:'',supabaseAnonKey:'',seasonId:'season-01',table:'galaxy_scores'});
+window.RANKING_CONFIG=Object.freeze({supabaseUrl:'https://sjgshnukaiqrkzqobjxm.supabase.co/rest/v1/',supabaseAnonKey:'sb_publishable_5mKkcOr6M6vJ-nLU1Y4jTw_7rnI_JUC',seasonId:'season-01',table:'galaxy_scores'});
