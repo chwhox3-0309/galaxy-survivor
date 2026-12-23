@@ -1007,12 +1007,12 @@ function syncKeyboardStick(){
  const scale=radius/length;
  stick.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';
 }
-function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);const radius=Math.max(1,rect.width*.32),length=Math.hypot(dx,dy),scale=length>radius?radius/length:1;state.joyX=dx*scale/radius;state.joyY=dy*scale/radius;stick.style.transform='translate(calc(-50% + '+(dx*scale)+'px),calc(-50% + '+(dy*scale)+'px))';}
+function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-pointer.originX,dy=event.clientY-pointer.originY;const radius=Math.max(1,rect.width*.72),length=Math.hypot(dx,dy),scale=length>radius?radius/length:1;state.joyX=dx*scale/radius;state.joyY=dy*scale/radius;const visualRadius=Math.max(1,rect.width*.32),visualScale=length>visualRadius?visualRadius/length:1;stick.style.transform='translate(calc(-50% + '+(dx*visualScale)+'px),calc(-50% + '+(dy*visualScale)+'px))';}
 function beginDynamicStick(event){
  if(!state||state.paused||pointer||(tutorial&&!['move','collect'].includes(tutorial.phase)))return;
  // Any open area of the playfield becomes the pad's center. Buttons keep their own actions.
  if(event.target.closest?.('button,.game-panel,.game-dialog'))return;
- event.preventDefault();pointer={id:event.pointerId};
+ event.preventDefault();pointer={id:event.pointerId,originX:event.clientX,originY:event.clientY};
  canvas.setPointerCapture?.(event.pointerId);moveStick(event);
 }
 canvas.addEventListener('pointerdown',beginDynamicStick);
