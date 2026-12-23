@@ -1007,7 +1007,7 @@ function syncKeyboardStick(){
  const scale=radius/length;
  stick.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';
 }
-function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-pointer.originX,dy=event.clientY-pointer.originY;const radius=Math.max(1,rect.width*.72),length=Math.hypot(dx,dy),scale=length>radius?radius/length:1;state.joyX=dx*scale/radius;state.joyY=dy*scale/radius;const visualRadius=Math.max(1,rect.width*.32),visualScale=length>visualRadius?visualRadius/length:1;stick.style.transform='translate(calc(-50% + '+(dx*visualScale)+'px),calc(-50% + '+(dy*visualScale)+'px))';}
+function moveStick(event){if(!pointer||event.pointerId!==pointer.id||!state||state.paused)return;const rect=joystick.getBoundingClientRect();const dx=event.clientX-pointer.originX,dy=event.clientY-pointer.originY;const radius=Math.max(1,rect.width*.72),length=Math.hypot(dx,dy),raw=Math.min(1,length/radius),dead=.08;const response=raw<=dead?0:Math.pow((raw-dead)/(1-dead),.62);const direction=length?1/length:0;state.joyX=dx*direction*response;state.joyY=dy*direction*response;const visualRadius=Math.max(1,rect.width*.32),visualScale=length>visualRadius?visualRadius/length:1;stick.style.transform='translate(calc(-50% + '+(dx*visualScale)+'px),calc(-50% + '+(dy*visualScale)+'px))';}
 function beginDynamicStick(event){
  if(!state||state.paused||pointer||(tutorial&&!['move','collect'].includes(tutorial.phase)))return;
  // Any open area of the playfield becomes the pad's center. Buttons keep their own actions.
