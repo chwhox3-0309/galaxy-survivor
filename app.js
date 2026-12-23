@@ -625,6 +625,7 @@ async function getTossBridge(){
  return null;
 }
 async function openRanking(){
+ if(window.RANKING_CONFIG?.enabled===false){notice('랭킹 도전은 프리시즌 종료 후 준비됩니다.');return;}
  if(window.RankingService?.configured()){
   try{const rows=await window.RankingService.top(20);const text=rows.map((r,i)=>(i+1)+'. '+(r.nickname||'PILOT')+' · '+Number(r.score||0).toLocaleString()).join('\n')||'아직 등록된 기록이 없어요.';showPanel('시즌 랭킹',text,[['대기 화면',stop]]);return;}catch{notice('랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');return;}
  }
