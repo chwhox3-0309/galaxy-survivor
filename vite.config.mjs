@@ -8,7 +8,7 @@ function copyClassicScripts() {
   return {
     name: 'copy-classic-game-scripts',
     generateBundle() {
-      for (const name of ['season-config.js', 'season-pass-config.js', 'drop-config.js', 'shop-catalog.js', 'pixel-art.js', 'boss-explosion.js', 'game-config.js', 'web-ads-config.js', 'web-ads.js', 'game-audio.js', 'app.js']) {
+      for (const name of ['event-config.js', 'ranking-config.js', 'ranking-service.js', 'season-config.js', 'season-pass-config.js', 'drop-config.js', 'shop-catalog.js', 'pixel-art.js', 'boss-explosion.js', 'game-config.js', 'web-ads-config.js', 'web-ads.js', 'game-audio.js', 'app.js']) {
         this.emitFile({ type: 'asset', fileName: name, source: readFileSync(resolve(name)) });
       }
       this.emitFile({ type: 'asset', fileName: 'assets/escort-drone.svg', source: readFileSync(resolve('assets/escort-drone.svg')) });
