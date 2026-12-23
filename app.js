@@ -41,6 +41,8 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !m
 
 const app = document.querySelector('.app');
 function renderSeason(){const season=window.GAME_SEASON||{label:'시즌 01',title:'첫 번째 출격',period:'시즌 일정 추후 안내',description:'격납고에서 출격을 준비하세요.',status:'준비 중'};for(const [selector,key] of [['.season-label','label'],['.season-title','title'],['.season-period','period'],['.season-description','description'],['.season-status','status']])document.querySelector(selector).textContent=typeof season[key]==='string'?season[key]:'';}
+function showGameEvent(){const event=window.GAME_EVENT;if(!event?.enabled)return;const layer=document.createElement('div');layer.className='event-layer';layer.innerHTML='<section class="event-dialog" role="dialog" aria-modal="true" aria-labelledby="event-title"><span class="event-kicker"></span><h2 id="event-title"></h2><p class="event-description"></p><small class="event-period"></small><button type="button" class="event-close"></button></section>';layer.querySelector('.event-kicker').textContent=event.label||'EVENT';layer.querySelector('#event-title').textContent=event.title||'';layer.querySelector('.event-description').textContent=event.description||'';layer.querySelector('.event-period').textContent=event.period||'';layer.querySelector('.event-close').textContent=event.button||'확인';layer.querySelector('.event-close').addEventListener('click',()=>layer.remove());document.body.append(layer);layer.querySelector('.event-close').focus();}
+renderSeason();showGameEvent();
 renderSeason();
 const overlay = document.createElement('section');
 overlay.className = 'game-screen'; overlay.hidden = true;
