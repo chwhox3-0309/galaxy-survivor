@@ -1039,7 +1039,7 @@ window.addEventListener('blur',()=>{heldKeys.clear();if(state&&state.running&&!s
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state&&state.running&&!state.paused)pause();});
 document.querySelector('.primary').addEventListener('click',()=>openSortieSelection('normal'));
 if(window.RANKING_CONFIG?.enabled===false){const rankingButton=document.querySelector('.secondary'),rankingCard=document.querySelector('.ranking-card');const rankingNotice=()=>notice('랭킹 도전은 프리시즌 종료 후 준비됩니다.');rankingButton.querySelector('.action-copy small').textContent='프리시즌 준비 중';rankingButton.addEventListener('click',rankingNotice);rankingCard.querySelector('.rank-copy small').textContent='프리시즌 랭킹 · 준비 중';rankingCard.addEventListener('click',rankingNotice);}
-document.querySelector('.secondary').addEventListener('click',()=>{if(!window.tossGame)notice('브라우저에서는 랭킹 연습 모드로 진행돼요.');openSortieSelection('rank');});
+document.querySelector('.secondary').addEventListener('click',()=>{if(window.RANKING_CONFIG?.enabled===false){notice('랭킹 도전은 프리시즌 종료 후 준비됩니다.');return;}if(!window.tossGame)notice('브라우저에서는 랭킹 연습 모드로 진행돼요.');openSortieSelection('rank');});
 document.querySelector('.ranking-card').addEventListener('click',openRanking);
 const aircraftUpgradeModal=document.querySelector('.aircraft-upgrade-modal'),aircraftUpgradeButton=document.querySelector('.upgrade'),aircraftUpgradeBuy=aircraftUpgradeModal.querySelector('.aircraft-upgrade-buy'),aircraftUpgradeStatus=aircraftUpgradeModal.querySelector('.aircraft-upgrade-status');
 const formatUpgradeNumber=n=>Number(n.toFixed(2)).toLocaleString();
