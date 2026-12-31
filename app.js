@@ -107,7 +107,7 @@ function launch(selected,forceTutorial=false){if(state?.revivePending||state?.de
 function updatePlayerTilt(input,dt){const target=Math.max(-1,Math.min(1,input))*.16;state.tilt+=(target-state.tilt)*(1-Math.exp(-11*dt));}
 function updateTutorial(dt){
  state.bombFlash=Math.max(0,state.bombFlash-dt);
- const dx=(heldKeys.has('d')?1:0)-(heldKeys.has('a')?1:0)+state.joyX,dy=(heldKeys.has('s')?1:0)-(heldKeys.has('w')?1:0)+state.joyY,len=Math.hypot(dx,dy),scale=len>1?1/len:1;
+ const rawDx=(heldKeys.has('d')?1:0)-(heldKeys.has('a')?1:0)+state.joyX,rawDy=(heldKeys.has('s')?1:0)-(heldKeys.has('w')?1:0)+state.joyY,len=Math.hypot(rawDx,rawDy),dx=len?rawDx/len:0,dy=len?rawDy/len:0,scale=1;
  updatePlayerTilt(dx*scale,dt);state.x=Math.max(20,Math.min(W-20,state.x+dx*scale*playerSpeed(state.level)*dt));state.y=Math.max(85,Math.min(H-20,state.y+dy*scale*playerSpeed(state.level)*dt));
  if(tutorial.phase==='move'&&Math.hypot(state.x-tutorial.originX,state.y-tutorial.originY)>=24){advanceTutorial();return;}
  if(tutorial.phase==='collect'&&state.drops.length&&Math.hypot(state.x-state.drops[0].x,state.y-state.drops[0].y)<22){state.drops=[];tutorial.phase='upgrade';clearTutorialHighlight();overlay.classList.add('tutorial-upgrade');storyDialog.hidden=true;state.xp=state.need;levelUp();}
