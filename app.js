@@ -60,7 +60,7 @@ function systemNotice(message,enrage=false){
 
 }
 let encounterWarningTimer;
-function showEncounterWarning(title,detail){const el=overlay.querySelector('.encounter-warning');clearTimeout(encounterWarningTimer);el.hidden=true;el.classList.remove('encounter-warning-motion');el.querySelector('.encounter-warning-title').textContent=title;el.querySelector('.encounter-warning-detail').textContent=detail;if(visualSettings.flash){void el.offsetWidth;el.classList.add('encounter-warning-motion');}el.hidden=false;encounterWarningTimer=setTimeout(()=>{el.hidden=true;},2100);}
+function showEncounterWarning(title,detail){if(title==='보스 출현'){const boss=BOSS_TYPES.find(item=>detail.startsWith(item.name));if(boss)detail=detail+' · '+boss.pattern;}const el=overlay.querySelector('.encounter-warning');clearTimeout(encounterWarningTimer);el.hidden=true;el.classList.remove('encounter-warning-motion');el.querySelector('.encounter-warning-title').textContent=title;el.querySelector('.encounter-warning-detail').textContent=detail;if(visualSettings.flash){void el.offsetWidth;el.classList.add('encounter-warning-motion');}el.hidden=false;encounterWarningTimer=setTimeout(()=>{el.hidden=true;},2100);}
 function clearSystemNotice(){clearTimeout(encounterWarningTimer);overlay.querySelector('.encounter-warning').hidden=true;criticalWarning=false;clearTimeout(systemTimer);clearTimeout(fogTimer);overlay.querySelector('.system-warning').hidden=true;overlay.querySelector('.enrage-fog').hidden=true;}
 const lobbyCanvas=document.querySelector('.lobby-ship');const lobbyCtx=lobbyCanvas.getContext('2d');if(lobbyCtx&&typeof lobbyCtx.fillRect==='function'){lobbyCtx.imageSmoothingEnabled=false;PixelArt.sprite(lobbyCtx,'player',40,44,68,80);}
 const canvas = overlay.querySelector('canvas'), ctx = canvas.getContext('2d');
@@ -723,12 +723,12 @@ function shouldDrop(id,kills,random=Math.random){const rule=dropConfig[id];if(!r
 function updateTurretAim(enemy,dt){const target=Math.atan2(state.x-enemy.x,state.y-enemy.y),current=enemy.turretAngle||0,difference=Math.atan2(Math.sin(target-current),Math.cos(target-current)),step=2.5*dt;enemy.turretAngle=current+Math.max(-step,Math.min(step,difference));}
 // Stage identities repeat each round; difficulty still scales with the round.
 const BOSS_TYPES=[
- {name:'철갑 요새 오리지널',color:'#e64a46',accent:'#ffe18a',speed:1},
- {name:'성운 추격자',color:'#8e69d5',accent:'#bfeeff',speed:1.05},
- {name:'독침 여왕',color:'#df7b32',accent:'#fff19c',speed:1.1},
- {name:'궤도 파괴자',color:'#4089bb',accent:'#b1f5ff',speed:1.05},
- {name:'심연의 군주',color:'#b52e62',accent:'#e7a4ff',speed:1.15},
- {name:'철갑 요새 개량형',color:'#df782c',accent:'#ffe18a',speed:1.04}
+ {name:'철갑 요새 오리지널',pattern:'전열 탄막 · 빈틈 통과',color:'#e64a46',accent:'#ffe18a',speed:1},
+ {name:'성운 추격자',pattern:'추적 미사일 · 레이저 조준',color:'#8e69d5',accent:'#bfeeff',speed:1.05},
+ {name:'독침 여왕',pattern:'독침 부채꼴 · 원형 확산',color:'#df7b32',accent:'#fff19c',speed:1.1},
+ {name:'궤도 파괴자',pattern:'회전 탄막 · 나선 사격',color:'#4089bb',accent:'#b1f5ff',speed:1.05},
+ {name:'심연의 군주',pattern:'광역 추적 · 교차 탄막',color:'#b52e62',accent:'#e7a4ff',speed:1.15},
+ {name:'철갑 요새 개량형',pattern:'복합 탄막 · 측면 포격',color:'#df782c',accent:'#ffe18a',speed:1.04}
 ];
 // The first stage alternates its original and upgraded fortress between rounds.
 function bossTypeFor(stage,round){return stage===1&&round%2===0?5:Math.max(0,Math.min(4,stage-1));}
