@@ -618,6 +618,8 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
 body{flex-direction:column;align-items:center}.app{order:1}.seo-content{order:2;width:min(100%,480px);margin:0 auto 24px}
 .content-scroll-hint{position:fixed}
 body:has(.game-screen:not([hidden])) .content-scroll-hint{display:none}
+button:focus-visible{outline:3px solid #9ff7ff!important;outline-offset:3px}.game-screen button[disabled]{cursor:not-allowed;filter:grayscale(.35);opacity:.55}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.game-screen.low-power-mode .bomb-explosions i:nth-child(n+5),.game-screen.low-power-mode .bomb-cutin{display:none}
 @media (max-width:600px){.game-screen .loadout-toggle{top:92px;bottom:auto;right:8px;min-height:28px}.game-screen .controls{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.game-screen .loadout{bottom:calc(62px + env(safe-area-inset-bottom))}.game-screen .bomb-button{margin-bottom:env(safe-area-inset-bottom)}}
 .loadout-toggle{display:none}.game-screen .loadout-toggle{display:block;position:absolute;right:10px;bottom:78px;z-index:8;padding:5px 9px;border:1px solid #6f9daa;background:#102b3d;color:#dffcff;font-size:10px;box-shadow:0 2px #050b14}.game-screen.loadout-collapsed .loadout{transform:translateY(130%);opacity:0;pointer-events:none}.game-screen .loadout{transition:transform .2s,opacity .2s}
 @media (max-width:600px){.game-screen .loadout-toggle{display:block}.game-screen .controls{opacity:.72}.game-screen .joystick{opacity:.58}.game-screen .bomb-button{opacity:.78}}
