@@ -281,6 +281,8 @@ function levelUp(){window.GameAudio?.effect('level');
  const definitions={main:['rocket','rate','spread','power','cross','cannon'],aux:['swarm','orbit','missile','pulse','rail','lightning','drone','blade','nova','boomerang','afterimage'],utility:['auxpower','magnet','repair','near_fuse','regroup']};
  const limits={main:5,aux:1,utility:3};
  for(const o of options){const group=window.GAME_CONFIG?.augments?.[o.id]?.group;o.group=Object.hasOwn(limits,group)?group:(extraWeapons.find(w=>w.id===o.id)?.group||Object.keys(definitions).find(key=>definitions[key].includes(o.id)));}
+ const roleLabels={main:'주무기 · 직접 공격',aux:'보조무기 · 특수 공격',utility:'유틸리티 · 생존/지원'};
+ for(const o of options){if(o.group){o.roleLabel=roleLabels[o.group];if(!o.detail.startsWith('['))o.detail='['+o.roleLabel+'] '+o.detail;}}
  const eligible=options.filter(o=>o.group&&(state.loadout[o.group].includes(o.id)||state.loadout[o.group].length<limits[o.group])).map(o=>prepareAugmentOption(o,state)).filter(Boolean);
  showUpgradeCards(createUpgradeChoices(eligible),levels,eligible);
 
